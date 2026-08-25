@@ -56,11 +56,13 @@ it may be needed to use their latest versions and at least OpenSSL version 3.5.
 A further use case of this software was to provide early access to all new CMP
 features defined in [CMP Updates](https://www.rfc-editor.org/rfc/rfc9480) and
 the [Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483).
+<!--
 To this end, the software can use in addition the intermediate CMP library
 [CMPforOpenSSL](https://github.com/mpeylo/cmpossl), called `libcmp` below.
 This was needed only as long as special new CMP(v3) features are required
 that are not covered by the OpenSSL version being used.<br>
 `libcmp` was deprecated in October 2025 and is no more actively maintained.
+-->
 
 Note: An OSS CMP client and registration authority (RA) implementation in Java
 is available in the form of a
@@ -142,11 +144,13 @@ The following OSS components are possibly used by the genCMPClient.
 * Used by default: [Security Utilities (libsecutils)](https://github.com/siemens/libsecutils)
   for support of (not core) functionality needed mostly for the CLI and demo
   unless the environment variable `GENCMP_NO_SECUTILS` is defined.
-* Optional and deprecated: [CMPforOpenSSL](https://github.com/mpeylo/cmpossl),
+<!--
+* Deprecated and not supported anymore: [CMPforOpenSSL](https://github.com/mpeylo/cmpossl),
   which is an intermediate CMP+CRMF+HTTP extension to OpenSSL.
   It is needed only if the OpenSSL version being used does not yet include
   all CMP features required for the given CMP application scenario,
   which can be indicated by setting the environment variable `USE_LIBCMP`.
+-->
 
 ## CMP features and OpenSSL versions
 
@@ -159,13 +163,15 @@ CMP client (EE) features are supported by the genCMPClient as follows.
 
 The features defined with CMPv3
 in [RFC 9480 (CMP Updates)](https://www.rfc-editor.org/rfc/rfc9480)
-are fully covered when using the [intermediate CMP library `libcmp`](
-https://github.com/mpeylo/cmpossl) or when using at least OpenSSL 3.5.
+are fully covered<!-- when using the [intermediate CMP library `libcmp`](
+https://github.com/mpeylo/cmpossl) or --> when using at least OpenSSL 3.5.
 
+<!--
 Since the intermediate CMP library `libcmp` constitutes an extra dependency
 and has been deprecated half a year after the release of OpenSSL 3.5,
-better avoid using it. This is possible if all the CMP features needed
+it should no more be used. This is possible if all the CMP features needed
 by the application scenario are covered by the OpenSSL version being used.
+-->
 
 * OpenSSL 3.0 sufficiently covers the CMPv2 features defined in
 [RFC 4210](https://www.rfc-editor.org/rfc/rfc4210).\
@@ -182,7 +188,7 @@ by the application scenario are covered by the OpenSSL version being used.
 Hint: As long as your system provides a sufficiently recent version of OpenSSL
 and related development header files,
 better not manually install in addition a different OpenSSL version unless
-you need newer CMP features without using the intermediate CMP library `libcmp`.
+you need newer CMP features<!-- without using the intermediate CMP library `libcmp`-->.
 Such an extra installation can interfere with the more or less implicit references
 to the default locations of OpenSSL header files and binary library files.
 So unless knowing exactly what to do and being careful, one may receive version
@@ -287,8 +293,9 @@ make -f Makefile_v1 get_submodules
 
 This will fetch also
 the [Security Utilities (libsecutils)](https://github.com/siemens/libsecutils) library
-and
-the underlying [CMPforOpenSSL extension to OpenSSL](https://github.com/mpeylo/cmpossl)
+<!--
+and the underlying [CMPforOpenSSL extension to OpenSSL](https://github.com/mpeylo/cmpossl)
+-->
 as far as needed.
 
 When not using `git`, you need to download and unpack the
@@ -397,26 +404,31 @@ export OPENSSL_LIB=$(brew --prefix openssl@3)/lib
 
 After doing so, restart the terminal or copy&paste these line there, too.
 
-### Using of `libcmp` and `libsecutils`
+### Options when using `libsecutils`
+<!-- `libcmp` and -->
 
+<!--
 Only if needed,
 define the environment variable `USE_LIBCMP` for using the latest CMP features
 and fixes, which implies use of the intermediate library `libcmp`.
 When using CMake, do this both when calling `cmake` (at generation time)
 and when calling `make` (e.g., at build time).
+-->
 <!-- When using OpenSSL version 1.x, this is ensured automatically. -->
+<!--
 When using OpenSSL versions before 3.5 and `USE_LIBCMP` is not defined,
 not all of the CMP features newly defined in CMP Updates
 and in the Lightweight CMP Profile (LCMPP) are supported,
 which usually is not a problem.
+-->
 
 From use with the Security Utilities library
 the following environment variables may be set
 when calling `cmake` (at generation time) or when using `Makefile_v1`.
 
 * If `SECUTILS_USE_ICV` is set, configuration files are expected
-to be integrity protected with an Integrity Check Value (ICV),
-which may be produced using `util/icvutil`.
+  to be integrity protected with an Integrity Check Value (ICV),
+  which may be produced using `util/icvutil`.
 * Use of the UTA library can be enabled by setting `SECUTILS_USE_UTA`.
   The UTA library must have been pre-installed on the system.
 * The TLS-related functions may be disabled by setting `SECUTILS_NO_TLS` or `GENCMP_NO_TLS`,
@@ -462,13 +474,15 @@ and its shared objects in `/usr/lib` (or `/usr/bin` for Cygwin).
 
 When using [`Makefile_v1`](Makefile_v1), you may
 specify via the environment variable `OUT_DIR` where the produced libraries
-(e.g., `libgencmp.so*`, `libcmp.so*`, and `libsecutils.so*`) shall be placed.
+(e.g., `libgencmp.so*`<!--, `libcmp.so*`,--> and `libsecutils.so*`) shall be placed.
 It defaults to the base directory of the respective library.
 If the environment variable `BIN_DIR` is not empty, the
 the CLI application `cmpClient` will be built and placed in `BIN_DIR`.
 If the variable is unset, `.` is used by default.
 The CC environment variable may be set as needed; it defaults to `gcc`.
+<!--
 It is also possible to statically link with `libcmp.a`, by setting `STATIC_LIBCMP=1`.
+-->
 For further details on optional environment variables,
 see the [`Makefile_v1`](Makefile_v1) and [`Makefile_src`](Makefile_src).
 
@@ -498,15 +512,17 @@ make
 
 The result is in, for instance, `libgencmp.so.2.2`.
 On Linux and macOS, this also builds all required dependencies
-(such as `libsecutils.so.2.1` and possibly `libcmp.so.2.0`)
+(such as `libsecutils.so.2.2`<!-- and possibly `libcmp.so.2.0`-->)
 and a CLI application (`./cmpClient`), which is intended
 for demonstration, test, and exploration purposes.
 
+<!--
 When getting the compiler error: `'openssl/openssl_backport.h' file not found`
 likely `include/genericCMPClient_config.h` is outdated
 and contains `#define USE_LIBCMP` although the environment variable `USE_LIBCMP`
 is not set.
 In such situations, `make clean`  (or `make -f Makefile_v1 clean`) helps to reset it to a consistent state.
+-->
 
 ### Building on Windows
 
@@ -620,7 +636,9 @@ openssl x509 -noout -text -in creds/manufacturer.crt
 
 In order to obtain a trace of the HTTP messages being sent and received,
 one can use a build of OpenSSL configured with the `enable-trace` configuration option
+<!--
 (or build the genCMPClient with `USE_LIBCMP=1`)
+-->
 and set the environment variable `OPENSSL_TRACE` to contain the string `"HTTP"`.
 For instance:
 
@@ -710,17 +728,21 @@ you will need to `#include` the header file [`genericCMPClient.h`](include/gener
 and add [`include`](include/) to your C headers path the directories.
 Unless `GENCMP_NO_SECUTILS` is set, also [`libsecutils/src/libsecutils/include`](
 https://github.com/siemens/libsecutils/blob/master/include/) needs to be added.
+<!--
 When the intermediate library `libcmp` is used, you need to
 add also the directory [`cmpossl/include/cmp`](
 https://github.com/mpeylo/cmpossl/tree/cmp/include/cmp/),
 define the C macro `USE_LIBCMP`, and
 make sure that any OpenSSL header files included have the same version
 as the one used to build `libcmp`.
+-->
 
 For linking you will need to
 refer the linker to the CMP and Security Utilities libraries,
 e.g., `-lsecutils -lgencmp`.
+<!--
 When `libcmp` is used, `-lcmp` is needed additionally.
+-->
 Add the directories (e.g., with the linker option `-L`) where they can be found.
 See also the environment variable `OUT_DIR`.
 Consider using also linker options like `-Wl,-rpath,.`

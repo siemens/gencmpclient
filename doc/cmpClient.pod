@@ -831,7 +831,7 @@ By default, they are kept as they may be helpful for validating further messages
 
 =item * negative revocation responses (RP)
 
-=item * negative PKIConf messages
+=item * PKIConf messages
 
 =back
 

@@ -825,7 +825,7 @@ STACK_OF(X509) *CREDS_load_certs(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const c
                                  const char *srcs, file_format_t format, bool maybe_stdin,
                                  OPTIONAL X509_STORE *tls_ts, int timeout,
                                  OPTIONAL const char *source, OPTIONAL const char *desc,
-                                 int min_num, int type_CA, OPTIONAL X509_VERIFY_PARAM *vpm)
+                                 int min_num, int type_CA, OPTIONAL const X509_VERIFY_PARAM *vpm)
 {
     char *pass;
     STACK_OF(X509) *certs = NULL;
@@ -981,7 +981,7 @@ bool CREDS_load_credentials(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const char *
                             OPTIONAL const char *certs, OPTIONAL const char *key,
                             file_format_t format, bool maybe_stdin,
                             OPTIONAL const char *source, OPTIONAL const char *desc,
-                            int type_CA, OPTIONAL X509_VERIFY_PARAM *vpm,
+                            int type_CA, OPTIONAL const X509_VERIFY_PARAM *vpm,
                             OPTIONAL EVP_PKEY **pkey, OPTIONAL X509 **cert,
                             OPTIONAL STACK_OF(X509) **chain)
 {
@@ -1078,7 +1078,7 @@ CREDENTIALS *CREDS_load(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const char *prop
                         OPTIONAL const char *certs, OPTIONAL const char *key,
                         OPTIONAL const char *source,
                         OPTIONAL const char *desc,
-                        OPTIONAL X509_VERIFY_PARAM *vpm)
+                        OPTIONAL const X509_VERIFY_PARAM *vpm)
 {
     EVP_PKEY *pkey = NULL;
     X509 *cert = NULL;
@@ -1111,7 +1111,7 @@ bool STORE_load_more_check_ex(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const char
                               OPTIONAL X509_STORE *tls_ts, int timeout,
                               OPTIONAL const char *source,
                               OPTIONAL const char *desc, int min_certs,
-                              OPTIONAL X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx)
+                              OPTIONAL const X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx)
 {
     if (desc == NULL)
         desc = "trusted cert(s)";
@@ -1164,7 +1164,7 @@ X509_STORE *STORE_load_check_ex(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const ch
                                 OPTIONAL X509_STORE *tls_ts, int timeout,
                                 OPTIONAL const char *source, OPTIONAL const char *desc,
                                 int min_certs_per_file,
-                                OPTIONAL X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx)
+                                OPTIONAL const X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx)
 
 {
     X509_STORE *store = NULL;

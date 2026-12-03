@@ -61,7 +61,7 @@ STACK_OF(X509) *CREDS_load_certs(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const c
                                  const char *srcs, file_format_t format, bool maybe_stdin,
                                  OPTIONAL X509_STORE *tls_ts, int timeout,
                                  OPTIONAL const char *source, OPTIONAL const char *desc,
-                                 int min_num, int type_CA, OPTIONAL X509_VERIFY_PARAM *vpm);
+                                 int min_num, int type_CA, OPTIONAL const X509_VERIFY_PARAM *vpm);
 #define app_load_certs(srcs, tls_ts, timeout, source, desc, type_CA, vpm) \
     CREDS_load_certs(app_get0_libctx(), app_get0_propq(), srcs, FORMAT_UNDEF, \
                      false, tls_ts, timeout, source, desc, 0, type_CA, vpm)
@@ -86,14 +86,14 @@ bool CREDS_load_credentials(OPTIONAL OSSL_LIB_CTX *libctx, OPTIONAL const char *
                             OPTIONAL const char *certs, OPTIONAL const char *key,
                             file_format_t format, bool maybe_stdin,
                             OPTIONAL const char *source, OPTIONAL const char *desc,
-                            int type_CA, OPTIONAL X509_VERIFY_PARAM *vpm,
+                            int type_CA, OPTIONAL const X509_VERIFY_PARAM *vpm,
                             OPTIONAL EVP_PKEY **pkey, OPTIONAL X509 **cert,
                             OPTIONAL STACK_OF(X509) **chain);
 CREDENTIALS *CREDS_load(OPTIONAL OSSL_LIB_CTX *libctx, const char *propq,
                         OPTIONAL const char *certs, OPTIONAL const char *key,
                         OPTIONAL const char *source,
                         OPTIONAL const char *desc,
-                        OPTIONAL X509_VERIFY_PARAM *vpm);
+                        OPTIONAL const X509_VERIFY_PARAM *vpm);
 #define app_load_creds(certs, key, source, desc, vpm) \
     CREDS_load(app_get0_libctx(), app_get0_propq(), certs, key, source, desc, vpm)
 
@@ -103,13 +103,13 @@ bool STORE_load_more_check_ex(OSSL_LIB_CTX *libctx, const char *propq,
                               OPTIONAL X509_STORE *tls_ts, int timeout,
                               OPTIONAL const char *source,
                               OPTIONAL const char *desc, int min_certs,
-                              OPTIONAL X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx);
+                              OPTIONAL const X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx);
 X509_STORE *STORE_load_check_ex(OSSL_LIB_CTX *libctx, const char *propq,
                                 const char *srcs, file_format_t format,
                                 OPTIONAL X509_STORE *tls_ts, int timeout,
                                 OPTIONAL const char *source, OPTIONAL const char *desc,
                                 int min_certs_per_file,
-                                OPTIONAL X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx);
+                                OPTIONAL const X509_VERIFY_PARAM *vpm, OPTIONAL uta_ctx *ctx);
 #define app_load_certstore(srcs, source, desc, vpm) \
     STORE_load_check_ex(app_get0_libctx(), app_get0_propq(), srcs, FORMAT_UNDEF, \
                         NULL, -1, source, desc, 1, vpm, NULL)

@@ -115,7 +115,7 @@ The following OSS components are possibly used by the genCMPClient.
 
 * Mandatory: [OpenSSL library](https://www.openssl-library.org/) development edition;<br>
   currently supported versions: 3.0, 3.4, 3.5, 3.6, 4.0, 4.1
-  <!-- (formerly also versions 1.0.2, 1.1.0, and 1.1.1) -->
+  <!-- (formerly also versions 1.0.2, 1.1.0, 1.1.1, 3.1, 3.2) -->
 * Used by default: [Security Utilities (libsecutils)](https://github.com/siemens/libsecutils)
   for support of (not core) functionality needed mostly for the CLI and demo
   unless the environment variable `GENCMP_NO_SECUTILS` is defined.
@@ -171,7 +171,7 @@ make update
 When switching to a certain commit or version, e.g.,
 
 ```bash
-git checkout v2.2
+git checkout v2.3
 ```
 
 then also execute
@@ -236,9 +236,9 @@ make
 
 (or `make -f Makefile_v1` as described [below](#using-legacy-makefile_v1)).
 
-The result is in, for instance, `libgencmp.so.2.2`.
+The result is in, for instance, `libgencmp.so.2.3`.
 On Linux and macOS, this also builds all required dependencies
-(such as `libsecutils.so.2.2`<!-- and possibly `libcmp.so.2.0`-->)
+(such as `libsecutils.so.2.3`<!-- and possibly `libcmp.so.2.0`-->)
 and a CLI application (`./cmpClient`), which is intended
 for demonstration, test, and exploration purposes.
 
@@ -253,7 +253,7 @@ In such situations, `make clean`  (or `make -f Makefile_v1 clean`) helps to rese
 ### Choosing between shared and static library
 
 By default, a **shared library** will be built,
-e.g., `libgencmp.so.2.2` on Linux, `libgencmp.2.2.dylib` on macOS, `gencmp.dll` on Windows.
+e.g., `libgencmp.so.2.3` on Linux, `libgencmp.2.3.dylib` on macOS, `gencmp.dll` on Windows.
 
 To build a **static library** instead, you can use the CMake option `-DGENCMP_STATIC_LIB=ON`, e.g.:
 

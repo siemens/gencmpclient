@@ -1,6 +1,20 @@
 genCMPClient changes
 ====================
 
+genCMPClient 2.3
+----------------
+
+* Released on Fri Dec 11 13:18:53 2026 +0100
+* Move credential loading into the library and streamline its API, supporting HTTP(S) download of certs and CRLs and checking key-cert match
+* Add utility functions, e.g., for logging, config options, key generation, storing keys/certs/CRLs to files, and TLS contexts
+* `cmpClient`: add `-propquery` option and support for ML-DSA and further PQC algorithms
+* Support OpenSSL 4.0 and 4.1
+* Improve Debian packaging (versioned library package `libgencmp2`, pkg-config file, lintian checks), CMake build support, CI, demo, and documentation
+* Reorganize `README.md` and update it w.r.t. CMP and OpenSSL versions
+* Support running the local EJBCA used for demo and tests via Apple container on macOS, and fix hang and waiting for CRL update in `start_EJBCA`
+* Fix TLS SNI setting and make `CMPclient_enroll()` include the new cert in the returned chain
+* Fix various other bugs, memory leaks, and compiler warnings
+
 genCMPClient 2.2
 ----------------
 

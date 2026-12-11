@@ -13,6 +13,8 @@ This is a generic [Certificate Management Protocol
 The main purpose of this software is to provide
 an easy-to-use high-level C-based API for CMP
 on top of the [OpenSSL library](https://www.openssl-library.org/).
+The underlying OpenSSL library implements CMP, CRMF, HTTP, etc.
+with a detailed low-level API, which is more difficult to use.
 
 The library supports developing CMP clients that adhere to
 the [Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483),
@@ -33,20 +35,6 @@ The software also provides a [command-line interface](doc/cmpClient.pod) (CLI),
 which is handy for demonstrating and interactively exploring the use of CMP
 with a given CMP server, which may be part of a PKI.\
 Yet for productive use, interfacing at API level is more direct and secure.
-
-The underlying OpenSSL library implements CMP, CRMF, HTTP, etc.
-with a detailed low-level API, which is rather difficult to use.
-Its version 3.0 covers CMPv2 and HTTP(s) transfer as originally defined in
-[RFC 4210](https://www.rfc-editor.org/rfc/rfc4210) and
-[RFC 6712](https://www.rfc-editor.org/rfc/rfc6712),
-which is sufficient for most scenarios.<br>
-Later OpenSSL versions cover also more recent and special CMP features
-added by [RFC 9480](https://www.rfc-editor.org/rfc/rfc9480),
-which meanwhile has been obsoleted by
-[RFC 9810](https://www.rfc-editor.org/rfc/rfc9810) and
-[RFC 9811](https://www.rfc-editor.org/rfc/rfc9811).
-For details see [below](#cmp-features-and-openssl-versions)
-or the HISTORY section of [`cmpClient.pod`](doc/cmpClient.pod#HISTORY).
 
 Both the library and the CLI support using OpenSSL crypto providers, such as, for TPM2.
 Note: For being able to use such providers for part of the key material while using
@@ -461,6 +449,19 @@ The full set of CMP features that could be implemented is given in
 [RFC 9810](https://www.rfc-editor.org/rfc/rfc9810.html).
 For an overview of CMP features relevant in industrial use cases see
 [LCMPP section 7.1](https://www.rfc-editor.org/rfc/rfc9483.html#section-7.1).
+
+Support for CMP was added to OpenSSL in its version 3.0.
+It already covered most of CMPv2 and HTTP(s) transfer as originally defined in
+[RFC 4210](https://www.rfc-editor.org/rfc/rfc4210) and
+[RFC 6712](https://www.rfc-editor.org/rfc/rfc6712),
+which is sufficient for most scenarios.<br>
+Subsequent OpenSSL versions added more recent and special CMP features
+originally defined by [RFC 9480](https://www.rfc-editor.org/rfc/rfc9480),
+which later was obsoleted by
+[RFC 9810](https://www.rfc-editor.org/rfc/rfc9810) and
+[RFC 9811](https://www.rfc-editor.org/rfc/rfc9811).
+For details see below
+or the HISTORY section of [`cmpClient.pod`](doc/cmpClient.pod#HISTORY).
 
 CMP client (EE) features are supported by the genCMPClient as follows.
 

@@ -628,6 +628,11 @@ This variant of the demo can be used explicitly as follows:
 make -f Makefile_v1 demo_EJBCA
 ```
 
+On macOS, instead of Docker Desktop, also the native
+[Apple `container`](https://github.com/apple/container) runtime may be used
+with the `docker` command shim provided by
+[docker-for-apple-container](https://github.com/appautomaton/docker-for-apple-container).
+
 #### Demo use with the Cloud CA
 
 An alternative is to use the reference playground CA

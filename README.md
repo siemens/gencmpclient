@@ -70,18 +70,6 @@ is available in the form of a
 The [LightweightCmpRa](https://github.com/siemens/LightweightCmpRa)
 is a CLI-based demo CMP client and RA application making use of this component.
 
-## Support model
-
-The [maintainers](MAINTAINERS) offer two levels of support.
-
-* Community support is provided on a best-effort basis
-  and can be requested via [issues](../../issues).
-* Paid professional support, maintenance, and consulting can be ordered
-  from Siemens by reaching out to the maintainers.
-
-[Contributions](CONTRIBUTING.md) are appreciated
-  in the form of [pull requests](../../pulls).
-
 ## Status
 
 This software provides all features of CMP version 3
@@ -766,6 +754,18 @@ Also make sure that the OpenSSL libraries
 match the header files found by the compiler.
 
 All this is already done for the CMP client application `cmpClient`.
+
+## Support model
+
+The [maintainers](MAINTAINERS) offer two levels of support.
+
+* Community support is provided on a best-effort basis
+  and can be requested via [issues](../../issues).
+* Paid professional support, maintenance, and consulting can be ordered
+  from Siemens by reaching out to the maintainers.
+
+[Contributions](CONTRIBUTING.md) are appreciated
+  in the form of [pull requests](../../pulls).
 
 ## Disclaimer
 

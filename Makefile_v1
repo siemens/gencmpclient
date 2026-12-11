@@ -157,6 +157,8 @@ ifneq ($(EJBCA_CONFIG),)
 else
     include config/EJBCA.env
 endif
+# strip double quotes, which are needed only when the file is sourced by a shell
+$(foreach v,$(filter EJBCA_%,$(.VARIABLES)),$(if $(filter file,$(origin $(v))),$(eval $(v) = $(subst ",,$(value $(v))))))
 # optional SET_PROXY variable can be set to override default proxy settings
 SET_PROXY ?= no_proxy=localhost,127.0.0.1
 

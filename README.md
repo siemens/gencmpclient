@@ -60,8 +60,9 @@ is a CLI-based demo CMP client and RA application making use of this component.
 
 ## Status
 
-This software provides all features of CMP version 3
-as defined in [CMP Updates](https://www.rfc-editor.org/rfc/rfc9480) according
+This software provides nearly all features of CMP version 3
+as defined in [RFC 9810](https://www.rfc-editor.org/rfc/rfc9810) and
+[RFC 9811](https://www.rfc-editor.org/rfc/rfc9811) according
 to the [Lightweight CMP Profile (LCMPP)](https://www.rfc-editor.org/rfc/rfc9483),
 which has been defined for simple and interoperable industrial use of CMP.
 
@@ -71,11 +72,9 @@ to OpenSSL is nearly finished. OpenSSL version 3.4 contains all of them except
 for [central key generation](https://github.com/openssl/openssl/pull/25132).
 -->
 
-Note that in July 2025,
-[RFC 9810](https://www.rfc-editor.org/rfc/rfc9810) and
-[RFC 9811](https://www.rfc-editor.org/rfc/rfc9811)
+Note that in July 2025, RFCs 9810 and 9811
 obsoleted RFCs 4210, 6712, and 9480 (CMP Updates).
-So far, the main novelty of RFC 9810,
+So far, the main novelty of RFC 9810 as compared to RFC 9480,
 namely support for enrolling and using KEM certificates,
 is not available here, but could be added on demand.
 
@@ -287,6 +286,7 @@ by executing the following in a terminal:
 brew install git make openssl cmake wget perl
 ```
 
+<!--
 For making sure that OpenSSL version 3 is installed:
 
 ```bash
@@ -294,6 +294,7 @@ brew uninstall --ignore-dependencies openssl@3
 brew install openssl@3
 brew --prefix openssl@3
 ```
+-->
 
 For using `gcc` (instead of `clang`) and `ccache`:
 
@@ -407,10 +408,10 @@ it is typically not needed to set specific environment variables.\
 Nevertheless, they may be defined for instance in ``~/.zshrc`` like this:
 
 ```bash
-export LDFLAGS="-L$(brew --prefix openssl@3)/lib"
-export CPPFLAGS="-I$(brew --prefix openssl@3)/include"
-export OPENSSL_DIR=$(brew --prefix openssl@3)
-export OPENSSL_LIB=$(brew --prefix openssl@3)/lib
+export LDFLAGS="-L$(brew --prefix openssl@4)/lib"
+export CPPFLAGS="-I$(brew --prefix openssl@4)/include"
+export OPENSSL_DIR=$(brew --prefix openssl@4)
+export OPENSSL_LIB=$(brew --prefix openssl@4)/lib
 ```
 
 After doing so, restart the terminal or copy&paste these line there, too.
@@ -429,9 +430,9 @@ on success ending with a line giving the detected OpenSSL version like
 
 ```bash
 ...
-cc [...] OpenSSL_version.c -lcrypto -o OpenSSL_version
+cc -isystem /opt/homebrew/Cellar/openssl@4/4.1.1/include  -L/opt/homebrew/Cellar/openssl@4/4.1.1/lib -Wl,-rpath,/opt/homebrew/Cellar/openssl@4/4.1.1/lib  OpenSSL_version.c  -lcrypto -o OpenSSL_version
 ...
-OpenSSL 3.0.13 30 Jan 2024 (0x300000d0)
+OpenSSL 4.1.1 1 Dec 2026 (0x40100010)
 ```
 
 You may need to set the variable `OPENSSL_DIR` first as described [above](#finding-openssl), e.g.,
@@ -446,7 +447,7 @@ this can provide useful information.
 When getting version mismatch errors like
 
 ```bash
-OpenSSL runtime version 0x30400000 does not match version 0x300000d0 used by compiler
+OpenSSL runtime version 0x30400000 does not match version 0x40100010 used by compiler
 ```
 
 make sure that the system-level configuration for finding header and library files
@@ -455,16 +456,17 @@ described [above](#finding-openssl) are set up in a consistent way.
 
 ### CMP features and OpenSSL versions
 
-The full set of CMP features that could be implemented is given in
+The full set of CMPv3 features <!--that could be implemented--> is given in
 [RFC 9810](https://www.rfc-editor.org/rfc/rfc9810.html).
 For an overview of CMP features relevant in industrial use cases see
 [LCMPP section 7.1](https://www.rfc-editor.org/rfc/rfc9483.html#section-7.1).
 
 Support for CMP was added to OpenSSL in its version 3.0.
-It already covered most of CMPv2 and HTTP(s) transfer as originally defined in
+It covered most of CMPv2 and HTTP(s) transfer as originally defined in
 [RFC 4210](https://www.rfc-editor.org/rfc/rfc4210) and
 [RFC 6712](https://www.rfc-editor.org/rfc/rfc6712),
-which is sufficient for most scenarios.<br>
+which is sufficient for most scenarios.
+
 Subsequent OpenSSL versions added more recent and special CMP features
 originally defined by [RFC 9480](https://www.rfc-editor.org/rfc/rfc9480),
 which later was obsoleted by
@@ -475,10 +477,12 @@ or the HISTORY section of [`cmpClient.pod`](doc/cmpClient.pod#HISTORY).
 
 CMP client (EE) features are supported by the genCMPClient as follows.
 
-The features defined with CMPv3
+All features defined with CMPv3
 in [RFC 9480 (CMP Updates)](https://www.rfc-editor.org/rfc/rfc9480)
-are fully covered<!-- when using the [intermediate CMP library `libcmp`](
+are covered <!-- when using the [intermediate CMP library `libcmp`](
 https://github.com/mpeylo/cmpossl) or --> when using at least OpenSSL 3.5.
+The only major additional feature defined in RFC 9810, namely KEM support,
+is so far not covered.
 
 <!--
 Since the intermediate CMP library `libcmp` constitutes an extra dependency
@@ -487,11 +491,12 @@ it should no more be used. This is possible if all the CMP features needed
 by the application scenario are covered by the OpenSSL version being used.
 -->
 
-* OpenSSL 3.0 sufficiently covers the CMPv2 features defined in
+* OpenSSL 3.0 sufficiently covered the CMPv2 features defined in
 [RFC 4210](https://www.rfc-editor.org/rfc/rfc4210).\
   This includes most of the
   "Generic Aspects of PKI Messages and PKI Management Operations",
-  IR, CR, KUR, P10CR, MAC, RR, and polling for certification responses.
+  IR, CR, KUR, P10CR, MAC, RR, and polling for certification responses
+  listed in [LCMPP section 7.1](https://www.rfc-editor.org/rfc/rfc9483.html#section-7.1).
 * In OpenSSL 3.2, "Get CA Certificates" and "Get Root CA Certificate Update"
   were added.
 * In OpenSSL 3.3, support for certificate profiles and
@@ -501,8 +506,8 @@ by the application scenario are covered by the OpenSSL version being used.
 
 Hint: As long as your system provides a sufficiently recent version of OpenSSL
 and related development header files,
-better not manually install in addition a different OpenSSL version unless
-you need newer CMP features<!-- without using the intermediate CMP library `libcmp`-->.
+better not manually install in addition a different OpenSSL version<!--unless
+you need newer CMP features without using the intermediate CMP library `libcmp`-->.
 Such an extra installation can interfere with the more or less implicit references
 to the default locations of OpenSSL header files and binary library files.
 So unless knowing exactly what to do and being careful, one may receive version
@@ -807,7 +812,7 @@ LocalWords:  genericCMPClient CHANGELOG doc libcmp openssl sudo cmake libssl cd
 LocalWords:  dev libc linux DIR perl ccache mk LIB ldd grep awk lcrypto KUR RR
 LocalWords:  libcrypto sed zshrc LDFLAGS lib CPPFLAGS SECUTILS lsecutils CMPv
 LocalWords:  util icvutil NDEBUG DCMAKE ln usr libgencmp CC lssl lcmp md bis
-LocalWords:  cmpClient src DESTDIR ROOTFS cmpclient tarball deb rpath
+LocalWords:  cmpClient src DESTDIR ROOTFS cmpclient tarball deb rpath isystem
 LocalWords:  debhelper dh devscripts debuild dpkg ecparam FI cr lgencmp cc cnf
 LocalWords:  genkey insta ref cmd newkey certout noout creds Wl ICV GENCMP
 LocalWords:  br cmp gencmp dll DGENCMP libSecUtils mkdir PPKI newkeytype

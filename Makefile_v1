@@ -658,13 +658,24 @@ ifeq ($(EJBCA_CONFIG),)
     ifneq ($(EJBCA_RUNNING),1)
 	@echo "starting EJBCA"
 	@ # docker run -it --rm -p 6080:8080 -p 6443:8443 primekey/ejbca-ce:8.0.0 # -e TLS_SETUP_ENABLED="simple"
+	@ # workaround for docker-for-apple-container, which ignores the bind options of the DB volume and
+	@ # where a bind mount would not work since MariaDB requires a case-sensitive file system:
+	@if docker version 2>/dev/null | grep -q "Apple container"; then \
+	  container volume create $(EJBCA_TAR_DIR)_ejbcadb_data >/dev/null 2>&1; \
+	  container run --rm -v $(EJBCA_TAR_DIR)_ejbcadb_data:/var/lib/mysql -v "$$PWD/$(EJBCA_DOCKER_DIR)/ejbcadb_data:/src" \
+	    mariadb:latest sh -c 'test -f /var/lib/mysql/ibdata1 || \
+	    { echo "seeding EJBCA DB volume"; cp -a /src/. /var/lib/mysql/ && chown -R mysql:mysql /var/lib/mysql; }'; \
+	fi
 	@cd $(EJBCA_DOCKER_DIR) && docker compose up -d # -f docker-compose.yml
+	@ # workaround for docker-for-apple-container, which does not provide container names via /etc/hosts:
+	@docker exec ejbca-ce getent hosts ejbcadb >/dev/null 2>&1 || \
+	  docker exec -u root ejbca-ce sh -c "echo $$(docker exec ejbcadb hostname -i | cut -d' ' -f1) ejbcadb >>/etc/hosts" || true
 	@echo "probing until EJBCA is ready - can take several minutes..."
 	EJBCA_STARTED=1
     else
 	@echo "checking if EJBCA is ready..."
     endif
-	@wget -nv --tries=30 http://${EJBCA_HOST}:${EJBCA_HTTP_PORT}/ejbca/ra/cas.xhtml -O /dev/null -q
+	@wget -nv --tries=30 --retry-connrefused http://${EJBCA_HOST}:${EJBCA_HTTP_PORT}/ejbca/ra/cas.xhtml -O /dev/null -q
 	@echo "EJBCA should now be ready to accept requests."
     ifeq ($(EJBCA_TLS_HOST),) # workaround for ephemeral TLS server certificate of ejbca-docker:
 	@$(OPENSSL) s_client -connect $(EJBCA_HOST):$(EJBCA_HTTPS_PORT) 2>/dev/null \

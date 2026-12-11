@@ -606,6 +606,40 @@ The Debian packages may be installed for instance as follows:
 sudo dpkg -i libgencmp*deb cmpclient_*.deb
 ```
 
+## Using the CLI-based demo client
+
+The Command-Line Interface (CLI) of the CMP client is implemented in
+[`src/cmpClient.c`](src/cmpClient.c).
+It supports most of the features of the genCMPClient library.
+The CLI use with the available options are documented in [`cmpClient.pod`](doc/cmpClient.pod).
+An example configuration used by the below mentioned demo invocations
+can be found in [`demo.cnf`](config/demo.cnf).
+
+A demo making use of all supported CMP commands can be executed with, e.g.,
+
+```bash
+make -f Makefile_v1 demo
+```
+
+Among others, successful execution should produce new certificates at `creds/manufacturer.crt` and `creds/operational.crt`.
+You can view this certificate for instance by executing
+
+```bash
+openssl x509 -noout -text -in creds/manufacturer.crt
+```
+
+In order to obtain a trace of the HTTP messages being sent and received,
+one can use a build of OpenSSL configured with the `enable-trace` configuration option
+<!--
+(or build the genCMPClient with `USE_LIBCMP=1`)
+-->
+and set the environment variable `OPENSSL_TRACE` to contain the string `"HTTP"`.
+For instance:
+
+```bash
+OPENSSL_TRACE=HTTP ./cmpClient imprint
+```
+
 ### Alternative Demo CA Configurations
 
 #### Demo use with a local EJBCA
@@ -681,40 +715,7 @@ A large set of CLI-based tests using the Insta Demo CA may be invoked using
 ```bash
 make -f Makefile_v1 test_Insta
 ```
-
-## Using the CLI-based demo client
-
-The Command-Line Interface (CLI) of the CMP client is implemented in
-[`src/cmpClient.c`](src/cmpClient.c).
-It supports most of the features of the genCMPClient library.
-The CLI use with the available options are documented in [`cmpClient.pod`](doc/cmpClient.pod).
-An example configuration used by the below mentioned demo invocations
-can be found in [`demo.cnf`](config/demo.cnf).
-
-A demo making use of all supported CMP commands can be executed with, e.g.,
-
-```bash
-make -f Makefile_v1 demo
-```
-
-Among others, successful execution should produce new certificates at `creds/manufacturer.crt` and `creds/operational.crt`.
-You can view this certificate for instance by executing
-
-```bash
-openssl x509 -noout -text -in creds/manufacturer.crt
-```
-
-In order to obtain a trace of the HTTP messages being sent and received,
-one can use a build of OpenSSL configured with the `enable-trace` configuration option
-<!--
-(or build the genCMPClient with `USE_LIBCMP=1`)
 -->
-and set the environment variable `OPENSSL_TRACE` to contain the string `"HTTP"`.
-For instance:
-
-```bash
-OPENSSL_TRACE=HTTP ./cmpClient imprint
-```
 
 ## Using the library in own applications
 

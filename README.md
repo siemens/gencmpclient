@@ -4,7 +4,7 @@ This is a generic [Certificate Management Protocol
 (CMP)](https://www.rfc-editor.org/rfc/rfc9810.html) client library with
 
 * a high-level API for use with C(++)
-* an associated CLI-based demo client
+* an associated CLI-based demo and test client
 * CLI-based demo invocations and tests
 * documentation for the API and CLI
 
@@ -199,11 +199,27 @@ git submodule add git@github.com:siemens/gencmpclient.git
 ## Building
 
 Since genCMPClient version 2, it is recommended to use CMake
-to produce the `Makefile`, for instance as follows:
+to produce the `Makefile`.
+This can be done directly in the top-level directory of the source tree:
 
 ```bash
 cmake .
 ```
+
+Alternatively, an out-of-source build can be done in a separate directory, e.g.:
+
+```bash
+mkdir build
+cd build
+cmake ..
+```
+
+This keeps the source tree free of build artifacts.
+Yet then all build results, such as the libraries and the `cmpClient` binary,
+are placed in that directory, while the demo and test invocations
+described below assume them to be in the top-level directory of the source tree.
+So these need to be run from there with adapted paths,
+or the build results need to be copied or linked accordingly.
 
 After modifying (i.e., setting or unsetting) relevant environment variables,
 it is recommended to remove `CMakeCache.txt` and re-run CMake.
@@ -219,7 +235,7 @@ Build the software with
 make
 ```
 
-(or `make -f Makefile_v1`).
+(or `make -f Makefile_v1` as described [below](#using-legacy-makefile_v1)).
 
 The result is in, for instance, `libgencmp.so.2.2`.
 On Linux and macOS, this also builds all required dependencies
@@ -237,10 +253,10 @@ In such situations, `make clean`  (or `make -f Makefile_v1 clean`) helps to rese
 
 ### Choosing between shared and static library
 
-When using CMake, by default a **shared library** will be built,
+By default, a **shared library** will be built,
 e.g., `libgencmp.so.2.2` on Linux, `libgencmp.2.2.dylib` on macOS, `gencmp.dll` on Windows.
 
-To build a **static library** instead, use the CMake option `-DGENCMP_STATIC_LIB=ON`, e.g.:
+To build a **static library** instead, you can use the CMake option `-DGENCMP_STATIC_LIB=ON`, e.g.:
 
 ```bash
 cmake -DGENCMP_STATIC_LIB=ON .
@@ -307,9 +323,10 @@ cmake --build . --config Release
 
 ### Installing and uninstalling
 
-The software can be installed with, e.g.,
+On Linux and macOS, the software can be installed with, e.g.,
 
 ```bash
+make
 sudo make install
 ```
 
@@ -323,7 +340,7 @@ The destination base directory is `/usr/local/`,\
 unless specified otherwise using `DESTDIR` or `ROOTFS`.
 With that directory, artifacts are placed in the usual subdirectories:
 
-* libraries below `lib/` with CMake file in the subdirectory `cmake/`
+* libraries below `lib/`<!-- with CMake file in the subdirectory `cmake/`-->
 * other binaries in `bin/`
 * documentation below `share/doc`
 * man pages below `share/man`
@@ -404,13 +421,6 @@ As a sanity check whether OpenSSL is usable for building the CMP client and libr
 you can execute in a shell on a Unix-like system:
 
 ```bash
-git clone https://github.com/siemens/gencmpclient.git
-cd genCMPClient
-```
-
-or using some other way of obtaining the code, then
-
-```bash
 make -f OpenSSL_version.mk
 ```
 
@@ -424,7 +434,7 @@ cc [...] OpenSSL_version.c -lcrypto -o OpenSSL_version
 OpenSSL 3.0.13 30 Jan 2024 (0x300000d0)
 ```
 
-You may need to set the variable `OPENSSL_DIR` first as described [below](#finding-openssl), e.g.,
+You may need to set the variable `OPENSSL_DIR` first as described [above](#finding-openssl), e.g.,
 
 ```bash
 export OPENSSL_DIR=/usr/local
@@ -441,7 +451,7 @@ OpenSSL runtime version 0x30400000 does not match version 0x300000d0 used by com
 
 make sure that the system-level configuration for finding header and library files
 as well as the optional environment variables `OPENSSL_DIR` and `OPENSSL_LIB`
-described [below](#finding-openssl) are set up in a consistent way.
+described [above](#finding-openssl) are set up in a consistent way.
 
 ### CMP features and OpenSSL versions
 
@@ -622,10 +632,19 @@ make -f Makefile_v1 demo
 ```
 
 Among others, successful execution should produce new certificates at `creds/manufacturer.crt` and `creds/operational.crt`.
-You can view this certificate for instance by executing
+You can view the first one for instance by executing
 
 ```bash
 openssl x509 -noout -text -in creds/manufacturer.crt
+```
+
+Direct simple test invocations could be done as follows,
+after the local EJBCA has been started, e.g., using `make -f Makefile_v1 start_EJBCA`:
+
+```bash
+. config/EJBCA.env
+./cmpClient imprint -section EJBCA -tls_host $(cat creds/docker/TLS_server-docker-cn.txt) \
+  -path $EJBCA_PATH/$EJBCA_PATH_IMPRINT -subject "$EJBCA_CMP_SUBJECT_IMPRINT"
 ```
 
 In order to obtain a trace of the HTTP messages being sent and received,
@@ -644,7 +663,8 @@ OPENSSL_TRACE=HTTP ./cmpClient imprint
 
 #### Demo use with a local EJBCA
 
-The demo uses by default a Docker instance of the EJBCA, which is included in the repository and launched locally on demo startup.
+The demo uses by default a Docker instance of the EJBCA,
+which is included in the repository and launched locally on demo startup.
 This variant of the demo can be used explicitly as follows:
 
 ```bash

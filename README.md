@@ -687,6 +687,7 @@ CMP_PROFILE=PPKI%20Playground%20ECC
 
 an ECC-based CA hierarchy is used.
 
+<!--
 #### Demo use with the Insta CA
 
 At least until end of 2025, also the Insta Certifier Demo CA server could be used.

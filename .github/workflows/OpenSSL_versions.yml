@@ -14,7 +14,7 @@ jobs:
         branch: [openssl-4.1, openssl-4.0, openssl-3.6, openssl-3.5, openssl-3.4, openssl-3.0]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: set cache env
         run: |
@@ -23,7 +23,7 @@ jobs:
 
       - id: cache-openssl
         name: cache openssl
-        uses: actions/cache@v3
+        uses: actions/cache@v6
         with:
           path: ${{ env.OPENSSL_DIR }}
           key: openssl-${{ env.cache-name }}-${{ runner.os }}-${{ runner.arch }}

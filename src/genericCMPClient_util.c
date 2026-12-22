@@ -1408,9 +1408,9 @@ static bool CONF_read_options_ex(const CONF *conf, const char *source,
                 /* stores the value from the key opt->name into the opt->varref_u.num */
                 if (!conf_get_number_e(conf, sections, opt->name, &val))
                     return false;
-                if (val > INT_MAX) {
-                    LOG(FL_ERR, "Config '%s' section(s) [%s] option '%s' value %ld is too large, can be at most %d",
-                        source, sections, opt->name, val, INT_MAX);
+                if (val < INT_MIN || val > INT_MAX) {
+                    LOG(FL_ERR, "Config '%s' section(s) [%s] option '%s' value %ld is out of range for an integer; must be between %d and %d",
+                        source, sections, opt->name, val, INT_MIN, INT_MAX);
                     return false;
                 }
                 if (bare_type == OPT_POS_INT && val <= 0) {

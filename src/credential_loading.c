@@ -698,6 +698,13 @@ static BIO *bio_to_mem_bio(BIO *in, size_t max_len)
             continue;
         }
 
+        /*
+         * At EOF, a memory BIO by default returns -1 with the retry flag set.
+         * OSSL_HTTP_get() before OpenSSL 3.5 may return such a BIO on HTTP error status.
+         */
+        if (BIO_eof(in))
+            break;
+
         if (BIO_should_retry(in))
             continue;
 

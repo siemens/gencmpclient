@@ -36,7 +36,7 @@ which is handy for demonstrating and interactively exploring the use of CMP
 with a given CMP server, which may be part of a PKI.\
 Yet for productive use, interfacing at API level is more direct and secure.
 
-Both the library and the CLI support using OpenSSL crypto providers, such as, for TPM2.
+Both the library and the CLI support using OpenSSL crypto providers, e.g., for TPM2.
 Note: For being able to use such providers for part of the key material while using
 the OpenSSL default provider for other keys or cryptographic operations,
 it may be needed to use their latest versions and at least OpenSSL version 3.5.
@@ -100,20 +100,26 @@ The core library can also be built and used natively under Windows.
 
 The following development and network tools are needed or recommended.
 
-* Git (for conveniently getting and updating the software, tested versions include 2.7.2, 2.11.0, 2.20, 2.34.1, 2.48.0, 2.53.0)
-* CMake (for using [`CMakeLists.txt`](CMakeLists.txt), tested versions include 3.18.4, 3.22.1, 3.27.7, 3.31.5, 4.3.0, 4.5.0)
+* Git (for conveniently getting and updating the software,
+  tested versions include 2.7.2, 2.11.0, 2.20, 2.34.1, 2.48.0, 2.53.0)
+* CMake (for using [`CMakeLists.txt`](CMakeLists.txt),
+  tested versions include 3.18.4, 3.22.1, 3.27.7, 3.31.5, 4.3.0, 4.5.0)
 * GNU make (tested versions include 3.81, 4.1, 4.2.1, 4.3)
-* GNU C compiler (gcc, tested versions include 5.4.0, 7.3.0, 8.3.0, 10.2.1, 12.2.0, 15.3.0)
+* GNU C compiler (gcc,
+  tested versions include 5.4.0, 7.3.0, 8.3.0, 10.2.1, 12.2.0, 15.3.0)
   or clang (tested versions include 14.0.3, 17.0.3, 19.1.1, 22.1.1)
-* native Windows builds have been tested with Visual Studio 2022 with MSVC 19.44.35222.0, Visual Studio 2026 with MSVC 19.51.36247.0
-* wget (for running the demo, tested versions include 1.17, 1.18, 1.20, 1.21.3, 1.24.5, 1.25.0)
-* Perl (for running the tests, tested versions include 5.30.3, 5.32.1, 5.34.3, 5.36.0, 5.38.2)
+* native Windows builds have been tested with Visual Studio 2022 with
+  MSVC 19.44.35222.0, Visual Studio 2026 with MSVC 19.51.36247.0
+* wget (for running the demo,
+  tested versions include 1.17, 1.18, 1.20, 1.21.3, 1.24.5, 1.25.0)
+* Perl (for running the tests,
+  tested versions include 5.30.3, 5.32.1, 5.34.3, 5.36.0, 5.38.2)
 
 ## Dependencies
 
 The following OSS components are possibly used by the genCMPClient.
 
-* Mandatory: [OpenSSL library](https://www.openssl-library.org/) development edition;<br>
+* Mandatory: [OpenSSL library](https://www.openssl-library.org/) development edition;\
   currently supported versions: 3.0, 3.4, 3.5, 3.6, 4.0, 4.1
   <!-- (formerly also versions 1.0.2, 1.1.0, 1.1.1, 3.1, 3.2) -->
 * Used by default: [Security Utilities (libsecutils)](https://github.com/siemens/libsecutils)
@@ -247,15 +253,17 @@ When getting the compiler error: `'openssl/openssl_backport.h' file not found`
 likely `include/genericCMPClient_config.h` is outdated
 and contains `#define USE_LIBCMP` although the environment variable `USE_LIBCMP`
 is not set.
-In such situations, `make clean`  (or `make -f Makefile_v1 clean`) helps to reset it to a consistent state.
+In such situations, `make clean` (or `make -f Makefile_v1 clean`)
+helps to reset it to a consistent state.
 -->
 
 ### Choosing between shared and static library
 
-By default, a **shared library** will be built,
-e.g., `libgencmp.so.2.3` on Linux, `libgencmp.2.3.dylib` on macOS, `gencmp.dll` on Windows.
+By default, a **shared library** will be built, e.g., `libgencmp.so.2.3` on Linux,
+`libgencmp.2.3.dylib` on macOS, `gencmp.dll` on Windows.
 
-To build a **static library** instead, you can use the CMake option `-DGENCMP_STATIC_LIB=ON`, e.g.:
+To build a **static library** instead,
+you can use the CMake option `-DGENCMP_STATIC_LIB=ON`, e.g.:
 
 ```bash
 cmake -DGENCMP_STATIC_LIB=ON .
@@ -307,10 +315,12 @@ brew install gcc ccache
 When using CMake, `libgencmp` can be built natively under Windows.
 This requires setting the environment variable `GENCMP_NO_SECUTILS`
 because libSecUtils and the CLI application are not supported there.
-When building on Windows without this option, CMake automatically implies `GENCMP_NO_SECUTILS=1`, showing the warning:
+When building on Windows without this option,
+CMake automatically implies `GENCMP_NO_SECUTILS=1`, showing the warning:
 
 ```text
-Implying GENCMP_NO_SECUTILS because with native Windows builds, libSecUtils and CLI are not supported so far
+Implying GENCMP_NO_SECUTILS because with native Windows builds,
+libSecUtils and CLI are not supported so far
 ```
 
 **Example build on Windows using CMake:**
@@ -430,12 +440,15 @@ on success ending with a line giving the detected OpenSSL version like
 
 ```bash
 ...
-cc -isystem /opt/homebrew/Cellar/openssl@4/4.1.1/include  -L/opt/homebrew/Cellar/openssl@4/4.1.1/lib -Wl,-rpath,/opt/homebrew/Cellar/openssl@4/4.1.1/lib  OpenSSL_version.c  -lcrypto -o OpenSSL_version
+cc -isystem /opt/homebrew/Cellar/openssl@4/4.1.1/include OpenSSL_version.c \
+ -o OpenSSL_version -lcrypto \
+ -L/opt/homebrew/Cellar/openssl@4/4.1.1/lib -Wl,-rpath,/opt/homebrew/Cellar/openssl@4/4.1.1/lib
 ...
 OpenSSL 4.1.1 1 Dec 2026 (0x40100010)
 ```
 
-You may need to set the variable `OPENSSL_DIR` first as described [above](#finding-openssl), e.g.,
+You may need to set the variable `OPENSSL_DIR` first
+as described [above](#finding-openssl), e.g.,
 
 ```bash
 export OPENSSL_DIR=/usr/local
@@ -501,7 +514,8 @@ by the application scenario are covered by the OpenSSL version being used.
   were added.
 * In OpenSSL 3.3, support for certificate profiles and
   generalized polling ("Handling Delayed Delivery") were added.
-* In OpenSSL 3.4, "Get Certificate Request Template" and "CRL Update Retrieval" were added.
+* In OpenSSL 3.4, "Get Certificate Request Template"
+  and "CRL Update Retrieval" were added.
 * In OpenSSL 3.5, support for central key generation was added.
 
 Hint: As long as your system provides a sufficiently recent version of OpenSSL
@@ -636,7 +650,8 @@ A demo making use of all supported CMP commands can be executed with, e.g.,
 make -f Makefile_v1 demo
 ```
 
-Among others, successful execution should produce new certificates at `creds/manufacturer.crt` and `creds/operational.crt`.
+Among others, successful execution should produce new certificates
+at `creds/manufacturer.crt` and `creds/operational.crt`.
 You can view the first one for instance by executing
 
 ```bash
@@ -648,12 +663,13 @@ after the local EJBCA has been started, e.g., using `make -f Makefile_v1 start_E
 
 ```bash
 . config/EJBCA.env
-./cmpClient imprint -section EJBCA -tls_host $(cat creds/docker/TLS_server-docker-cn.txt) \
+./cmpClient imprint -section EJBCA \
+  -tls_host $(cat creds/docker/TLS_server-docker-cn.txt) \
   -path $EJBCA_PATH/$EJBCA_PATH_IMPRINT -subject "$EJBCA_CMP_SUBJECT_IMPRINT"
 ```
 
-In order to obtain a trace of the HTTP messages being sent and received,
-one can use a build of OpenSSL configured with the `enable-trace` configuration option
+In order to obtain a trace of the HTTP messages being sent and received, one can
+use a build of OpenSSL configured with the `enable-trace` configuration option
 <!--
 (or build the genCMPClient with `USE_LIBCMP=1`)
 -->

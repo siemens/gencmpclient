@@ -1,3 +1,5 @@
+# Support
+
 If you are having trouble with the software,
 make sure at first that you use the latest version and
 follow the guidelines given in the [README](README.md).

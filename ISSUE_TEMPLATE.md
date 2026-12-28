@@ -1,4 +1,4 @@
-## Issue Report
+# Issue Report
 
 (Please provide a clear and concise description of the issue.)
 

@@ -1,3 +1,5 @@
+# Open Source Software Information
+
 ## License
 
 This work is licensed under the terms of the Apache Software License 2.0.\
@@ -20,7 +22,7 @@ When using the CLI (`src/cmpClient.c`), in addition:
 The source files of this project (in the directories `src/` and `include/`)
 do not contain any other copyright statements.
 
-##  Dependencies
+## Dependencies
 
 * Required (always used): [OpenSSL Library](https://openssl-library.org/)
 * Optional, used by default: [Security Utilities (libsecutils)](https://github.com/siemens/libsecutils)

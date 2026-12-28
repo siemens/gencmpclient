@@ -1,4 +1,8 @@
-.*
+/.DS_Store
+/.cproject
+/.project
+/.settings/
+/.vscode/
 !.git*
 *~
 tmp.*
@@ -24,7 +28,7 @@ t.*
 mk
 CMakeCache.txt
 Makefile
-*.cmake
+/*.cmake
 /libgencmp.pc
 install_manifest*.txt
 compile_commands.json

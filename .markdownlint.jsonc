@@ -1,0 +1,6 @@
+{
+  // "MD013": false, // line length
+  // "MD033": { "allowed_elements": ["br", "img"] }, // inline HTML
+  "MD055": false, // table pipe style
+  "MD060": false  // table column style
+}

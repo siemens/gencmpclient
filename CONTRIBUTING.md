@@ -9,8 +9,7 @@ We welcome contributions in several forms, e.g.
 * etc.
 
 You may have a look at [14 Ways to Contribute to Open Source without Being
-a Programming Genius or a Rock Star]
-(https://smartbear.com/blog/test-and-monitor/14-ways-to-contribute-to-open-source-without-being/).
+a Programming Genius or a Rock Star](https://smartbear.com/blog/test-and-monitor/14-ways-to-contribute-to-open-source-without-being/).
 
 When planning for major code contributions to this repository,
 please first discuss the changes you wish to make via issue, email,
@@ -55,8 +54,8 @@ you declare the following:
 
 ## Workflow
 
-Please use the [Forking Workflow]
-(https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow)
+Please use the
+[Forking Workflow](https://www.atlassian.com/git/tutorials/comparing-workflows/forking-workflow)
 and send us Pull Requests.
 
 You may merge a Pull Request in
